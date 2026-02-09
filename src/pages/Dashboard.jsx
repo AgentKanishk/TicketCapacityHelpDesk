@@ -10,8 +10,6 @@ import {
   SidebarMenuButton
 } from '@/components/ui/sidebar'
 import { 
-  Bell, 
-  Search, 
   User,
   HelpCircle,
   Zap,
@@ -27,14 +25,18 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 import Tickets from './Tickets'
+import Header from '../components/Header'
 
 export default function Dashboard() {
   const [activeView, setActiveView] = useState('dashboard')
 
   return (
     <SidebarProvider>
-      <div className="flex h-screen bg-gray-50 w-full">
-        <Sidebar>
+      <div className="flex flex-col h-screen bg-gray-50 w-full">
+        <Header />
+        
+        <div className="flex flex-1 overflow-hidden">
+          <Sidebar className="mt-18">
           <SidebarContent>
             <SidebarGroup>
               <SidebarGroupContent>
@@ -112,38 +114,15 @@ export default function Dashboard() {
         </Sidebar>
 
         <div className="flex-1 flex flex-col overflow-hidden">
-          <header className="bg-white border-b border-gray-200 px-6 py-4">
+         <header className="bg-white border-b border-gray-200 px-6 py-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
                 <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
               </div>
-
-            <div className="flex items-center gap-4">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={18} />
-                <input
-                  type="text"
-                  placeholder="Search..."
-                  className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white text-gray-900"
-                />
-              </div>
-
-              <button className="p-2 rounded-lg hover:bg-gray-100 transition-colors relative">
-                <Bell size={20} className="text-gray-600" />
-                <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-              </button>
-
-              <button className="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-100 transition-colors">
-                <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center">
-                  <User size={18} className="text-white" />
-                </div>
-              </button>
-            </div>
           </div>
         </header>
-
-        <main className="flex-1 overflow-hidden">
+          <main className="flex-1 overflow-hidden">
           {activeView === 'tickets' ? (
             <div className="h-full flex">
               <Tickets />
@@ -224,6 +203,7 @@ export default function Dashboard() {
             </div>
           )}
         </main>
+        </div>
       </div>
     </div>
     </SidebarProvider>
